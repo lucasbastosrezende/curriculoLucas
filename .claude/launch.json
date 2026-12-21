@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "curriculo-eleventy",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/@11ty/eleventy/cmd.cjs", "--serve", "--port=8098"],
+      "port": 8098
+    },
+    {
+      "name": "site-local",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "site"],
+      "port": 8765
+    }
+  ]
+}

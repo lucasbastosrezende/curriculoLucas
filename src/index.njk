@@ -1,0 +1,120 @@
+---
+layout: base.njk
+title: Lucas Bastos, desenvolvedor back-end em Porto Velho
+description: Sistemas em C#, Python e TypeScript. Dois anos de estágio em back-end no Tribunal de Contas de Rondônia, hoje dados e mapas na Prefeitura de Porto Velho. 2º lugar no Prêmio Inova Estágio PVH 2026.
+---
+{% from 'premio.njk' import cobertura %}
+<script type="application/ld+json">{{ {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: lucas.nome,
+  alternateName: 'Lucas Bastos',
+  url: lucas.site,
+  image: lucas.site + 'og.png',
+  jobTitle: lucas.cargo,
+  email: 'mailto:' + lucas.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Porto Velho', addressRegion: 'RO', addressCountry: 'BR' },
+  worksFor: { '@type': 'GovernmentOrganization', name: 'Prefeitura de Porto Velho' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'UNISAPIENS' },
+  award: '2º lugar no ' + premio.nome,
+  knowsAbout: ['C#', '.NET', 'Python', 'TypeScript', 'PostgreSQL', 'PostGIS', 'QGIS', 'Docker', 'Kotlin'],
+  sameAs: [lucas.github, lucas.linkedin]
+} | json | safe }}</script>
+
+<section class="capa largura" id="sobre">
+  <div class="capa-texto">
+    <h1>Lucas <span>Bastos</span></h1>
+    <p class="cargo">{{ lucas.cargo }} em {{ lucas.cidade }}</p>
+    <p class="abertura">Faço sistemas em C#, Python e TypeScript. Foram dois anos de estágio no <span class="inteiro">back-end</span> do Tribunal de Contas de Rondônia; hoje trabalho com dados geográficos e mapas na Prefeitura de Porto Velho. Também mantenho no meu servidor o <a href="#tocachat">TocaChat</a>, o chat com chamadas que minha turma usa todo dia.</p>
+    <a class="medalha" href="#memoria-viva"><b>2º</b> <span>lugar no {{ premio.nome }}, com o Memória Viva</span></a>
+    <div class="acoes">
+      <a class="botao" data-principal href="./Lucas-Bastos.pdf" download>{% icon 'Download' %} Baixar currículo <small>PDF, 1 página</small></a>
+      <button class="botao vazado" data-copiar="{{ lucas.email }}">{% icon 'Copy' %} <span>Copiar e-mail</span></button>
+      <span class="icones">
+        <a href="{{ lucas.linkedin }}" aria-label="LinkedIn">{% icon 'linkedin' %}</a>
+        <a href="{{ lucas.github }}" aria-label="GitHub">{% icon 'siGithub' %}</a>
+      </span>
+    </div>
+  </div>
+  <div class="gravura">
+    {% madeira '(max-width: 700px) 92vw, (max-width: 1080px) 52vw, 640px' %}
+    <button class="tela" data-terminal aria-haspopup="dialog"><b class="oculto">Abrir o terminal de atalhos.</b><span></span></button>
+  </div>
+</section>
+
+<section class="bloco largura" id="experiencia">
+  <h2>Experiência</h2>
+  <div class="empregos">
+    {% for e in lucas.empregos %}
+    <article>
+      <p class="quando">{{ e.periodo }}</p>
+      <h3>{{ e.local }}</h3>
+      <p class="funcao">{{ e.cargo }}, {{ e.setor }}</p>
+      <p>{{ e.resumo }}{% if e.premio %} Também propus o <a href="#memoria-viva">Memória Viva</a>, premiado pela Prefeitura.{% endif %}</p>
+      <p class="usa">{{ e.competencias | join(', ') }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bloco largura" id="projetos">
+  <h2>Projetos</h2>
+  <div class="lista">
+    {% for p in projetos %}
+    <details name="projeto"{% if loop.first %} open{% endif %}>
+      <summary><h3>{{ p.nome }}</h3><span>{{ p.curto }}</span></summary>
+      <div class="ficha" id="{{ p.id }}">
+        <p class="ficha-nome" aria-hidden="true">{{ p.nome }}</p>
+        {% if p.nota %}<p class="nota">{{ p.nota }}</p>{% endif %}
+        <p class="ficha-resumo">{{ p.resumo }}</p>
+        <ol class="fluxo" aria-label="Como funciona">{% for passo in p.fluxo %}<li>{{ passo }}</li>{% endfor %}</ol>
+        <p>{{ p.texto }}</p>
+        {% if p.premio %}{{ cobertura(premio, fotoPremio) }}{% endif %}
+        <p class="usa">{{ p.stack }}</p>
+        {% if p.link or p.premio %}
+        <p class="ligacoes">
+          {% if p.link %}<a href="{{ p.link }}">Código no GitHub</a>{% endif %}
+          {% for texto, url in p.links %}<a href="{{ url }}">{{ texto }}</a>{% endfor %}
+          {% if p.premio %}<a href="./certificados.html#premio-inova">Todos os documentos da premiação</a>{% endif %}
+        </p>
+        {% endif %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+
+  <div class="atividade" id="github" data-inicio="{{ atividade.inicio }}" data-contagens="{{ atividade.contagens }}">
+    <div>
+      <p class="total"><b data-total>{{ atividade.total | milhar }}</b> contribuições no <a href="{{ lucas.github }}">GitHub</a> em 12 meses</p>
+      <p data-leitura>Cada ponto é um dia. Quanto maior, mais contribuições.</p>
+      <p class="oculto">Por mês: {{ atividade | porMes }}.</p>
+    </div>
+    <figure>
+      {% reticula atividade %}
+      <figcaption aria-hidden="true"><span>{{ atividade.inicio | mesAno }}</span> <span>{{ atividade.fim | mesAno }}</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="bloco dupla largura">
+  <section id="formacao">
+    <h2>Formação</h2>
+    <p class="quando">{{ lucas.formacao.periodo }}</p>
+    <h3>{{ lucas.formacao.curso }}</h3>
+    <p class="funcao">{{ lucas.formacao.local }}</p>
+    <ul class="cursos">
+      {% for c in certificados.destaques %}
+      <li><a href="{{ c.href }}">{{ c.titulo }}</a> <small>{{ c.detalhe }}</small></li>
+      {% endfor %}
+    </ul>
+    <p class="ligacoes"><a href="./certificados.html">Ver os {{ certificados.total }} certificados</a></p>
+  </section>
+  <section id="competencias">
+    <h2>Competências</h2>
+    <dl>
+      {% for area, principais, demais in lucas.competencias %}
+      <div><dt>{{ area }}</dt><dd>{% if principais.length %}<b>{{ principais | join(', ') }}</b>, {% endif %}{{ demais | join(', ') }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+</div>

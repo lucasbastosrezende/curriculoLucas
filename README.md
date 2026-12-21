@@ -1,28 +1,59 @@
-# Currículo de Lucas Bastos Rezende dos Santos
+# Currículo e portfólio de Lucas Bastos
 
-Currículo em formato de site: <https://curriculolucas.duckdns.org:8444>
+Site estático em português, com três páginas (início, certificados e versão para impressão) e um PDF de uma página A4. Tudo sai dos mesmos dados. O conteúdo funciona sem JavaScript.
 
-Desenvolvedor back-end em C#, Python e JavaScript/TypeScript, em Porto Velho (RO). O site reúne experiência, formação, projetos, certificados e um gráfico das contribuições no GitHub, carregado ao vivo.
+Publicado em https://curriculolucas.duckdns.org:8444.
 
-## Páginas
+## Editar
 
-- `site/index.html` — currículo: sobre, competências, atividade no GitHub, experiência, formação, projetos e ferramentas.
-- `site/certificados.html` — linha do tempo dos certificados, com os PDFs em `site/uploads/`.
+Use Node.js 22 ou superior.
 
-As fontes (Source Serif 4 e JetBrains Mono) e o React ficam no próprio repositório, em `site/fonts/` e `site/vendor/`, então a página não carrega nada de CDN.
-
-## Como publicar
-
-O site é estático e roda num container com [Caddy](https://caddyserver.com/). O certificado HTTPS é emitido pelo desafio DNS-01 do DuckDNS, porque as portas 80 e 443 estão bloqueadas na rede de casa.
-
-```bash
-cp .env.example .env   # preencha o DUCKDNS_TOKEN
-docker compose up -d --build
+```sh
+npm ci
+npm run dev
 ```
 
-O `docker-compose.yml` sobe dois serviços:
+Abra http://localhost:8097. Se a porta estiver ocupada, use `npx eleventy --serve --port=8098`. Mudanças em `eleventy.config.js` só valem depois de reiniciar o servidor.
 
-- `web`: Caddy servindo `site/` na porta 8444, sem privilégios, com sistema de arquivos somente leitura e limites de CPU e memória.
-- `duckdns`: mantém o domínio apontando para o IP atual, que muda de tempos em tempos.
+| O que mudar | Onde |
+| --- | --- |
+| Contatos, empregos, formação, competências | `src/_data/lucas.js` |
+| Projetos, com o diagrama e o texto do PDF | `src/_data/projetos.js` |
+| Cursos e certificados | `src/_data/certificados.js`, com o arquivo em `site/uploads/` |
+| Prêmio e links da cobertura | `src/_data/premio.js` |
+| Navegação, rodapé e terminal | `src/_includes/base.njk` |
+| Páginas | `src/index.njk`, `src/certificados.njk`, `src/cv.njk` |
+| Estilo e interações | `src/assets/` |
 
-Os cabeçalhos de segurança (CSP, HSTS, bloqueio de iframe etc.) e o cache estão no `Caddyfile`.
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run build` | Grava o site em `dist/`. |
+| `npm run pdf` | Gera `src/Lucas-Bastos.pdf` e falha se o texto passar de uma página. |
+| `npm run capa` | Gera `src/og.png`, a imagem que aparece ao compartilhar o link. |
+| `npm run atividade` | Atualiza o retrato das contribuições no GitHub usado no build. |
+| `npm test` | Confere as páginas em 13 larguras, acessibilidade, projetos, terminal, busca, documentos e PDF. |
+
+Depois de mudar qualquer dado do currículo, rode `npm run pdf` e envie o PDF junto com a alteração. Se ele ficar para trás, `npm test` acusa.
+
+Os comandos `pdf`, `capa` e `test` usam o Chromium do Playwright (`npx playwright install chromium`) ou, na falta dele, o Edge. `CV_BROWSER` aceita o caminho de outro navegador compatível. O teste usa a mesma política de segurança do `deploy/Caddyfile`; para conferir o site publicado, defina `CV_URL` com o endereço e a barra final.
+
+## Decisões de design
+
+- Duas tintas, preto e o laranja do sol da gravura, sobre branco. As cores estão no começo de `src/assets/site.css`.
+- A tela do computador da gravura é um botão com texto de verdade. Ela abre o terminal, que também responde a Ctrl + K e ao botão Menu no celular.
+- No desktop, os projetos aparecem em lista com a ficha ao lado. No celular, a mesma marcação vira sanfona.
+- O PDF usa fontes estáticas. Com fontes variáveis, o Chromium grava os textos em um formato que sistemas de triagem leem mal.
+
+## Publicar
+
+`docker compose up -d --build` monta a imagem e sobe o Caddy com HTTPS na porta 8444. O PDF e a imagem de compartilhamento já entram prontos, então o servidor não precisa de navegador. Cada atualização exige um novo build.
+
+Em uma instalação nova, copie `.env.example` para `.env` e preencha o token do DuckDNS. O serviço `duckdns` mantém o endereço apontando para o IP atual.
+
+A pasta `site/` guarda os documentos usados pelo site (`site/uploads/`) e a versão antiga, que fica fora da imagem. O `Caddyfile` da raiz atende a instalação legada.
+
+## Créditos
+
+Fontes [Hepta Slab](https://github.com/mjlagattuta/Hepta-Slab), [Libre Franklin](https://github.com/impallari/Libre-Franklin) e [VT323](https://github.com/phoikoi/VT323), via [Fontsource](https://fontsource.org/), com as licenças em `dist/fonts/`. Ícones de [Lucide](https://lucide.dev/) e [Simple Icons](https://simpleicons.org/).

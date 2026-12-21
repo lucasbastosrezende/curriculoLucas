@@ -12,3 +12,9 @@ desktop.ini
 
 # Logs
 *.log
+
+node_modules/
+dist/
+.cache/
+tmp/
+output/

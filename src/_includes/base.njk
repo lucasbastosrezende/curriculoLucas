@@ -1,0 +1,102 @@
+{% set home = './index.html' if arquivo else '' %}
+{% set endereco = lucas.site + ('certificados.html' if arquivo else '') %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="{{ lucas.nome }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ endereco }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Lucas Bastos">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ endereco }}">
+  <meta property="og:image" content="{{ lucas.site }}og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Bastos, desenvolvedor back-end em Porto Velho">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/lb.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/hepta-slab-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/libre-franklin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body id="topo">
+  <a class="pular" href="#principal">Ir para o conteúdo</a>
+  <header class="barra">
+    <div class="largura">
+      <a class="marca" href="{{ home }}#topo"><img width="40" height="40" src="./assets/lb.svg" alt="Lucas Bastos, início"></a>
+      <nav aria-label="Principal">
+        {% for id, nome in [['experiencia', 'Experiência'], ['projetos', 'Projetos'], ['formacao', 'Formação'], ['competencias', 'Competências']] -%}
+          <a href="{{ home }}#{{ id }}">{{ nome }}</a>
+        {% endfor -%}
+        <a href="./certificados.html"{% if arquivo %} aria-current="page"{% endif %}>Certificados</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="barra-acoes">
+        <button class="botao vazado pequeno" data-terminal aria-haspopup="dialog">
+          <span class="so-largo">{% icon 'Search' %} Buscar <kbd>Ctrl K</kbd></span>
+          <span class="so-celular">{% icon 'Menu' %} Menu</span>
+        </button>
+        <a class="botao pequeno" href="./Lucas-Bastos.pdf" download>{% icon 'Download' %} Currículo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="principal">{{ content | safe }}</main>
+
+  <footer id="contato">
+    <div class="largura">
+      <h2>Contato</h2>
+      <p class="email">
+        <a href="mailto:{{ lucas.email }}">{{ lucas.email }}</a>
+        <button class="botao vazado pequeno" data-copiar="{{ lucas.email }}">{% icon 'Copy' %} <span>Copiar</span></button>
+      </p>
+      <ul class="redes">
+        <li><a href="{{ lucas.linkedin }}">{% icon 'linkedin' %} LinkedIn</a></li>
+        <li><a href="{{ lucas.github }}">{% icon 'siGithub' %} GitHub</a></li>
+        <li><a href="{{ lucas.instagram }}">{% icon 'siInstagram' %} Instagram</a></li>
+        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ lucas.email }}">Escrever no Gmail</a></li>
+        <li><a href="https://outlook.live.com/mail/0/deeplink/compose?to={{ lucas.email }}">Escrever no Outlook</a></li>
+      </ul>
+      <p class="assinatura">
+        <span>{{ lucas.nome }}, {{ lucas.cidade }}. Atualizado em {{ atualizado }}.</span>
+        <a href="./cv.html">Versão para impressão</a>
+      </p>
+    </div>
+  </footer>
+
+  <dialog class="terminal" aria-label="Terminal de atalhos">
+    <form method="dialog">
+      <span aria-hidden="true">&gt;</span>
+      <input type="search" aria-label="Buscar seção, projeto ou tecnologia" placeholder="buscar" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button>fechar</button>
+    </form>
+    <ul>
+      {#- os quatro primeiros repetem o menu desenhado na tela da gravura -#}
+      {% for destino, nome, dica in [
+        [home + '#experiencia', 'experiência', 'Prefeitura, TCE-RO e Advocacia Ferreira'],
+        [home + '#projetos', 'projetos', projetos.length + ' projetos, com diagrama e código'],
+        [home + '#formacao', 'formação', lucas.formacao.curso + ', UNISAPIENS'],
+        ['#contato', 'contato', 'e-mail, LinkedIn e GitHub'],
+        [home + '#competencias', 'competências', 'back-end, dados, web e infraestrutura'],
+        ['./certificados.html', 'certificados', certificados.total + ' certificados, ' + certificados.horas + ' horas e um prêmio']
+      ] -%}
+        <li><a href="{{ destino }}"><b>{{ loop.index }} {{ nome }}</b> <small>{{ dica }}</small></a></li>
+      {% endfor -%}
+      <li><a href="./Lucas-Bastos.pdf" download><b>7 currículo.pdf</b> <small>baixar, {{ pesoPdf }} KB</small></a></li>
+      <li><a href="./cv.html"><b>8 imprimir</b> <small>versão de uma página</small></a></li>
+      {% for p in projetos -%}
+        <li class="projeto"><a href="{{ home }}#{{ p.id }}" data-busca="{{ p.stack }} {{ p.nota }}"><b>{{ p.nome | lower }}</b> <small>{{ p.curto }}</small></a></li>
+      {% endfor -%}
+    </ul>
+    <p hidden>Nada com esse nome. Tente “python”, “mapas” ou “pix”.</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: Certificados e prêmio de Lucas Bastos
+description: Cursos, certificados e premiação de Lucas Bastos Rezende dos Santos, com os documentos e credenciais de cada um.
+permalink: certificados.html
+arquivo: true
+---
+{% from 'premio.njk' import cobertura %}
+{% set p = certificados.premio %}
+<div class="arquivo largura">
+  <h1>Certificados <span>e prêmio</span></h1>
+
+  <section class="destaque" id="premio-inova">
+    <div>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.desc }}</p>
+      <ul class="fontes">
+        <li><a href="{{ premio.cobertura }}">Cobertura do News Rondônia</a> <small>15/12</small></li>
+        {% for sub in p.subs %}<li><a href="{{ sub.href }}">{{ sub.title }}</a> <small>{{ sub.date }}</small></li>{% endfor %}
+      </ul>
+    </div>
+    {{ cobertura(premio, fotoPremio) }}
+  </section>
+
+  <div class="busca">
+    <label for="busca">Buscar nos certificados</label>
+    <input id="busca" type="search" placeholder="curso, instituição ou ano" autocomplete="off">
+    <p role="status" data-contagem>{{ certificados.total }} certificados, {{ certificados.horas }} horas</p>
+  </div>
+
+  {% for grupo in certificados.anos %}
+  <section class="ano" id="ano-{{ grupo.ano }}">
+    <h2>{{ grupo.ano }}</h2>
+    <ol class="linhas">
+      {% for item in grupo.items %}
+      <li data-horas="{{ item.horas or 0 }}" data-busca="{{ grupo.ano }} {{ item.desc }}">
+        <span class="data">{{ item.date }}</span>
+        <div>
+          {% if item.href %}<a href="{{ item.href }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+          {% if item.subs %}<ul>{% for sub in item.subs %}<li><a href="{{ sub.href }}">{{ sub.title }}</a> <small>{{ sub.date }}</small></li>{% endfor %}</ul>{% endif %}
+        </div>
+        <span class="org">{{ item.org }}</span>
+        <span class="horas">{% if item.horas %}{{ item.horas }} h{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+  <p data-vazio hidden>Nenhum certificado com esse termo. Tente o nome do curso, a instituição ou o ano.</p>
+</div>

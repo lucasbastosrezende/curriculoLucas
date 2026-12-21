@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Certificados de Lucas Bastos Rezende dos Santos: trilha de C# e .NET da balta.io, CCNA da Cisco, eventos de tecnologia e cursos da Escola de Contas do TCE-RO.">
+<meta name="description" content="Certificados de Lucas Bastos Rezende dos Santos: trilha de C# e .NET da balta.io, CCNA da Cisco, LGPD pela Enap, eventos de tecnologia, cursos da Escola de Contas do TCE-RO e o 2º lugar no Prêmio Inova Estágio PVH 2026.">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -91,8 +91,8 @@ a:hover{color:#8a3b12;text-decoration-color:#8a3b12}
     </sc-for>
 
     <div style="border-top:1px solid #e3dfd6;padding-top:18px;font-size:15px;color:#6b675f;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <span>Os códigos de verificação estão em cada PDF; a credencial do CCNA ITN pode ser conferida no Credly.</span>
-      <span style="white-space:nowrap">Atualizado em outubro de 2026</span>
+      <span>Os códigos de verificação estão em cada PDF; a credencial do CCNA ITN pode ser conferida no Credly, e as publicações do Prêmio Inova Estágio, no Diário Oficial dos Municípios de RO.</span>
+      <span style="white-space:nowrap">Atualizado em dezembro de 2026</span>
     </div>
   </main>
 </div>
@@ -119,10 +119,14 @@ const OTHERS=[
   {start:'2024-05-22',end:'2024-05-22',title:'Quando a IA se encontra com a inteligência humana',org:'Escola Superior de Contas (ESCon), TCE-RO · online',desc:'Palestra sobre IA como pressuposto para o Controle Externo Orientado por Dados (CEOD).',h:2,file:'1ae8af69-8daa-4b10-9fcd-b2149560eb7c'},
   {start:'2024-05-27',end:'2024-05-29',title:'Fórum Nacional: Inovação, Tecnologia e Soluções para o Controle Externo Orientado por Dados',org:'Escola Superior de Contas (ESCon), TCE-RO · online, ao vivo',h:16,file:'d189bfd7-424b-4d7a-b5a7-021fd22638fa'},
   {start:'2024-07-22',end:'2024-07-22',title:'CCNA: Introduction to Networks (ITN)',org:'Cisco Networking Academy · UNISAPIENS',desc:'Certificado em redes de computadores. Credencial verificável no Credly.',h:null,file:null,url:'https://www.credly.com/badges/275dcc23-a9fb-4016-a52a-7f04bf033433'},
+  {start:'2024-07-31',end:'2024-08-01',title:'Fundamentos da Lei Geral de Proteção de Dados',org:'Escola Nacional de Administração Pública (Enap) · Escola Virtual.Gov',desc:'Conceitos da LGPD, direitos do titular, tratamento e compartilhamento de dados, dados sensíveis e segurança da informação.',h:15,file:'enap-lgpd-2024'},
   {start:'2024-12-01',end:'2024-12-01',when:'2º sem.',title:'CCNA: Switching, Routing, and Wireless Essentials (SRWE)',org:'Cisco Networking Academy · UNISAPIENS',desc:'Segundo módulo do CCNA: switching, roteamento e redes sem fio.',h:null,file:null},
   {start:'2024-10-16',end:'2024-10-18',title:'1ª Conexão Tech.RO + 21ª Semana Nacional de Ciência e Tecnologia',org:'Porto Velho, RO',file:'certificado 1',h:null,
     subs:[['Palestra: Inteligência Artificial em Desenvolvimento de Produtos','16/10 · 1h','certificado 2'],['Oficina: Robótica Educacional com Lego','17/10 · 4h','certificado 3'],['Mesa-redonda: Os Desafios do Mercado de Tecnologia','18/10 · 2h','certificado 4']],subH:7},
-  {start:'2026-08-31',end:'2026-09-04',title:'Geoprocessamento Aplicado à Gestão da Educação Pública Municipal',org:'Escola Superior de Contas Conselheiro José Renato da Frota Uchôa (TCE-RO)',desc:'Fundamentos de geoprocessamento e uso de dados geoespaciais na gestão da educação.',h:40,file:'d79e22a7-151f-455d-86f8-32eb22a449b6'}
+  {start:'2026-08-31',end:'2026-09-04',title:'Geoprocessamento Aplicado à Gestão da Educação Pública Municipal',org:'Escola Superior de Contas Conselheiro José Renato da Frota Uchôa (TCE-RO)',desc:'Fundamentos de geoprocessamento e uso de dados geoespaciais na gestão da educação.',h:40,file:'d79e22a7-151f-455d-86f8-32eb22a449b6'},
+  {start:'2026-11-17',end:'2026-12-11',award:true,title:'Prêmio Inova Estágio PVH 2026',note:'2º lugar',org:'Prefeitura de Porto Velho (SEMAD) · Inovação em Processos Internos, modalidade individual',url:'https://semec.portovelho.ro.gov.br/noticias/59282',
+    desc:'2º lugar com o Memória Viva: Acervo Digital e Busca Inteligente, proposta de acervo digital com busca por inteligência artificial para os documentos em papel e as reuniões gravadas em DVD do Departamento de Geoprocessamento da SEMEC. A premiação foi em 11 de dezembro de 2026.',
+    subs:[['Relação preliminar de inscritos · Diário Oficial dos Municípios de RO, edição 4362','17/11','https://www.diariomunicipal.com.br/arom/materia/4F12AB41'],['Homologação dos inscritos · Diário Oficial dos Municípios de RO, edição 4365','23/11','https://www.diariomunicipal.com.br/arom/materia/3C7A69A4']]}
 ];
 const p=d=>d.split('-').map(Number);
 const dayMon=d=>{const[,m,dd]=p(d);return dd+' '+MES[m-1];};
@@ -169,9 +173,9 @@ class Component extends DCLogic {
     } else {
       BALTA.forEach(b=>items.push({start:b[0],end:b[1],title:b[2],org:'balta.io',h:b[3],file:b[4],desc:b[0]!==b[1]?'Curso feito '+period(b[0],b[1])+'.':''}));
     }
-    OTHERS.forEach(o=>items.push({...o,note:o.h?o.h+'h':(o.subH?o.subs.length+' atividades · '+o.subH+'h':''),
+    OTHERS.forEach(o=>items.push({...o,note:o.note||(o.h?o.h+'h':(o.subH?o.subs.length+' atividades · '+o.subH+'h':'')),
       desc:o.desc||(o.start!==o.end?'Realizado '+period(o.start,o.end)+'.':''),
-      subs:o.subs&&o.subs.map(s=>({title:s[0],meta:s[1],href:U(s[2])}))}));
+      subs:o.subs&&o.subs.map(s=>({title:s[0],meta:s[1],href:/^https?:\/\//.test(s[2])?s[2]:U(s[2])}))}));
     items.forEach(i=>{ if(i.h&&!i.note) i.note=i.h+'h'; });
     items.sort((a,b)=>a.end<b.end?-1:a.end>b.end?1:0);
     if(desc) items.reverse();
@@ -184,9 +188,9 @@ class Component extends DCLogic {
     const act=s.active||(byYear[0]&&byYear[0].id);
     const toc=byYear.map(({id,year,items})=>{const on=act===id; return {id,label:`${year} (${items.length})`,current:on?'true':'false',bar:on?'#8a3b12':'transparent',color:on?'#1f1e1c':'#6b675f',weight:on?'600':'400',go:e=>this.go(id,e)};});
     byYear.forEach(g=>g.items.forEach((it,k)=>{ it.lineTop=k===0?'14px':'0'; it.lineBottom=k===g.items.length-1?'calc(100% - 14px)':'0'; }));
-    const count=BALTA.length+OTHERS.length+3;
+    const count=BALTA.length+OTHERS.filter(o=>!o.award).length+3;
     const hours=baltaH+OTHERS.reduce((a,o)=>a+(o.h||0)+(o.subH||0),0);
-    return {toc,showSide,showInline,sideLeft,scrolled:s.scrolled,goTop:e=>this.go('topo',e),years:byYear,summary:`${count} certificados entre 2023 e 2026, somando ${hours} horas. Começa com a trilha de C# e .NET que fiz na balta.io e segue com os dois módulos do CCNA da Cisco, eventos de tecnologia e cursos da Escola de Contas do TCE-RO.`};
+    return {toc,showSide,showInline,sideLeft,scrolled:s.scrolled,goTop:e=>this.go('topo',e),years:byYear,summary:`${count} certificados entre 2023 e 2026, somando ${hours} horas. Começa com a trilha de C# e .NET que fiz na balta.io e segue com os dois módulos do CCNA da Cisco, o curso de LGPD da Enap, eventos de tecnologia e cursos da Escola de Contas do TCE-RO. Em dezembro de 2026, fiquei em 2º lugar no Prêmio Inova Estágio PVH, da Prefeitura de Porto Velho.`};
   }
 }
 </script>

@@ -1,0 +1,83 @@
+---
+permalink: cv.html
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ lucas.nome }}, currículo de {{ lucas.cargo | lower }}</title>
+  <meta name="description" content="Currículo de uma página de {{ lucas.nome }}, pronto para imprimir.">
+  <link rel="canonical" href="{{ lucas.site }}">
+  <link rel="icon" href="./assets/lb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/cv.css">
+  <script src="./assets/cv.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Ações">
+    <a href="./index.html">Voltar ao site</a>
+    <a href="./Lucas-Bastos.pdf" download>Baixar em PDF</a>
+    <button data-imprimir>Imprimir</button>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <h1>{{ lucas.nome }}</h1>
+        <p class="cargo">{{ lucas.cargo }}</p>
+        <p class="contatos">
+          <span>{{ lucas.cidade }}</span>
+          <a href="mailto:{{ lucas.email }}">{{ lucas.email }}</a>
+          <a href="{{ lucas.site }}">{{ lucas.site | semProtocolo }}</a>
+          <a href="{{ lucas.github }}">{{ lucas.github | semProtocolo }}</a>
+          <a href="{{ lucas.linkedin }}">{{ lucas.linkedin | semProtocolo }}</a>
+        </p>
+      </div>
+      {% vinheta %}
+    </header>
+
+    <section>
+      <h2>Perfil</h2>
+      <p>{{ lucas.perfil }}</p>
+    </section>
+
+    <section class="competencias">
+      <h2>Competências</h2>
+      {% for area, principais, demais in lucas.competencias %}
+      <p><b>{{ area }}:</b> <span>{{ principais | concat(demais) | menos(lucas.foraDoPdf) | join(', ') }}</span></p>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Experiência profissional</h2>
+      {% for e in lucas.empregos %}
+      <article>
+        <h3><b>{{ e.cargo }}</b>, {{ e.pdf.onde }}</h3>
+        <p class="quando">{{ e.periodo }}</p>
+        <ul>{% for topico in e.pdf.topicos %}<li>{{ topico }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Projetos</h2>
+      {% for p in projetos %}{% if p.pdf %}
+      <article>
+        <h3><b>{% if p.link or p.premio %}<a href="{{ p.link or premio.semec }}">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</b>, {{ p.pdf.titulo }}{% if p.premio %}, <a href="{{ premio.resultado }}">2º lugar no {{ premio.nome }}</a>{% endif %}</h3>
+        <p class="quando">{{ p.pdf.quando }}</p>
+        <p>{{ p.pdf.texto }}</p>
+        <p class="stack">{{ p.pdf.stack }}</p>
+      </article>
+      {% endif %}{% endfor %}
+    </section>
+
+    <section>
+      <h2>Formação e certificados</h2>
+      <article>
+        <h3><b>{{ lucas.formacao.curso }}</b>, {{ lucas.formacao.local }}</h3>
+        <p class="quando">{{ lucas.formacao.periodo }}</p>
+        <ul>{% for c in certificados.destaques %}<li><b>{{ c.titulo }}</b>, {{ c.curto or c.detalhe }}</li>{% endfor %}</ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Lucas Bastos Rezende dos Santos — desenvolvedor back-end em C#, Python e JavaScript/TypeScript, em Porto Velho (RO). Passagem pelo TCE-RO e pela Prefeitura de Porto Velho, com projetos de comunicação em tempo real, apps Android e IA local.">
+<meta name="description" content="Lucas Bastos Rezende dos Santos — desenvolvedor back-end em C#, Python e JavaScript/TypeScript, em Porto Velho (RO). Passagem pelo TCE-RO e pela Prefeitura de Porto Velho, 2º lugar no Prêmio Inova Estágio PVH 2026 e projetos de comunicação em tempo real, apps Android e IA local.">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@ a:hover{color:#8a3b12;text-decoration-color:#8a3b12}
 
     <section id="sobre" style="scroll-margin-top:24px">
     <h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Sobre</h2>
-    <p style="margin:0 0 18px;text-wrap:pretty">Oi, sou o Lucas. Fui estagiário por dois anos no Tribunal de Contas do Estado de Rondônia (TCE-RO), fazendo back-end em C#. Hoje sou estagiário de desenvolvimento na Secretaria Municipal de Economia (SEMEC) de Porto Velho e curso Engenharia da Computação na UNISAPIENS.</p>
+    <p style="margin:0 0 18px;text-wrap:pretty">Oi, sou o Lucas. Fui estagiário por dois anos no Tribunal de Contas do Estado de Rondônia (TCE-RO), fazendo back-end em C#. Hoje sou estagiário de desenvolvimento na Secretaria Municipal de Economia (SEMEC) de Porto Velho e curso Engenharia da Computação na UNISAPIENS. Em dezembro de 2026, meu projeto Memória Viva ficou em 2º lugar no Prêmio Inova Estágio PVH, o concurso de inovação da Prefeitura para estagiários.</p>
     <p style="margin:0 0 18px;text-wrap:pretty">Fora do trabalho, gosto de fazer coisas que as pessoas usam de verdade. Meu maior projeto é o TocaChat, uma plataforma de chat com chamadas de voz e vídeo que uso todo dia com amigos. Cuido de tudo nele, do código à infraestrutura: ele roda no meu próprio servidor, em Docker, e já passa de 350 commits meus desde março de 2026.</p>
     <p style="margin:0 0 18px;text-wrap:pretty">Também sou o principal desenvolvedor do FinGuia, um app Android de finanças que registra os gastos sozinho a partir das notificações dos bancos. Colaborei num app para a Prefeitura de Porto Velho e, no TCC, transformei uma impressora USB comum em impressora de autoatendimento: a pessoa manda o arquivo pelo celular, paga no Pix e a impressão sai sozinha.</p>
     <p style="margin:0 0 48px;text-wrap:pretty">Ultimamente ando mexendo bastante com IA rodando no próprio computador, sem API paga: transcrição de reuniões com Whisper, OCR e modelos de linguagem via Ollama.</p>
@@ -129,7 +129,7 @@ a:hover{color:#8a3b12;text-decoration-color:#8a3b12}
     </section>
 
     <section id="formacao" style="scroll-margin-top:24px">
-    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin:0 0 14px"><h2 style="font-size:20px;font-weight:600;margin:0">Formação e certificados</h2><a href="./certificados.html" style="font-size:16px">Ver todos os certificados →</a></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin:0 0 14px"><h2 style="font-size:20px;font-weight:600;margin:0">Formação, certificados e prêmios</h2><a href="./certificados.html" style="font-size:16px">Ver todos os certificados →</a></div>
     <div style="display:grid;gap:22px;margin-bottom:48px">
       <sc-for list="{{ edu }}" as="j" hint-placeholder-count="1">
         <div>
@@ -165,7 +165,7 @@ a:hover{color:#8a3b12;text-decoration-color:#8a3b12}
 
     <footer id="contato" style="border-top:1px solid #e3dfd6;padding-top:18px;font-size:15px;color:#6b675f;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;scroll-margin-top:24px">
       <span>Se quiser conversar, o melhor jeito é por e-mail: <a href="mailto:lucas.bastos.rezende@hotmail.com" title="Clique para copiar">lucas.bastos.rezende@hotmail.com</a> (<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lucas.bastos.rezende@hotmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>, <a href="https://outlook.live.com/mail/0/deeplink/compose?to=lucas.bastos.rezende@hotmail.com" target="_blank" rel="noopener noreferrer">Outlook</a>).</span>
-      <span>Atualizado em outubro de 2026</span>
+      <span>Atualizado em dezembro de 2026</span>
     </footer>
   </main>
 </div>
@@ -246,16 +246,18 @@ class Component extends DCLogic {
       cells, monthLabels, weekCount:String(weekCount), ghSentence,
       hasLast:!!s.last, noLast:!s.last, last:s.last||{},
       jobs:[
-        {title:'Estagiário de Desenvolvimento de Sistemas',org:'Secretaria Municipal de Economia (SEMEC), Prefeitura de Porto Velho',when:'set de 2025 – atual',desc:'Desenvolvimento web com HTML, CSS e JavaScript, mapas interativos com Leaflet e colaboração no NotaDASI, app de consulta das competências dos setores da Prefeitura (veja em Projetos).'},
+        {title:'Estagiário de Desenvolvimento de Sistemas',org:'Secretaria Municipal de Economia (SEMEC), Prefeitura de Porto Velho',when:'set de 2025 – atual',desc:'Desenvolvimento web com HTML, CSS e JavaScript, mapas interativos com Leaflet e colaboração no NotaDASI, app de consulta das competências dos setores da Prefeitura. Também propus o Memória Viva, acervo digital do Departamento de Geoprocessamento que ficou em 2º lugar no Prêmio Inova Estágio PVH 2026 (os dois estão em Projetos).'},
         {title:'Estágio em Desenvolvimento de Sistemas',org:'Tribunal de Contas do Estado de Rondônia (TCE-RO)',when:'dez de 2022 – dez de 2024',desc:'Desenvolvimento back-end em C# para sistemas do setor público, no padrão MVC e com banco de dados relacional.'},
         {title:'Analista de Suporte de Redes',org:'Advocacia Ferreira, meio período',when:'jan de 2021 – set de 2022',desc:'Instalação e manutenção da rede do escritório, configuração de serviços e sistemas de rede e suporte técnico aos usuários.'}
       ],
       edu:[
         {title:'Engenharia da Computação',org:'UNISAPIENS (Faculdade Sapiens), Porto Velho',when:'2021 – 2026',desc:'Base em programação, desenvolvimento web e redes de computadores. TCC: Impressão Automatizada (veja em Projetos).'},
+        {title:'Prêmio Inova Estágio PVH 2026 · 2º lugar',org:'Prefeitura de Porto Velho (SEMAD)',when:'dez de 2026',desc:'Categoria Inovação em Processos Internos, modalidade individual, com o Memória Viva (veja em Projetos). A inscrição e a homologação saíram no Diário Oficial dos Municípios de RO, edições 4362 (17/11) e 4365 (23/11).'},
         {title:'CCNA 1 e 2: ITN e SRWE',org:'Cisco Networking Academy · UNISAPIENS',when:'2024',desc:'Introduction to Networks (jul de 2024) e Switching, Routing, and Wireless Essentials (2º semestre de 2024).'}
       ],
       projects:[
         {name:'TocaChat',note:'repositório privado',hasLink:false,noLink:true,link:'',text:'Plataforma de comunicação auto-hospedada: chat com grupos e canais, chamadas de voz e vídeo com compartilhamento de tela e um cofre de notas no estilo Obsidian que várias pessoas editam ao mesmo tempo, com merge de três vias para ninguém perder o que escreveu. O back-end é Flask com Socket.IO e SQLite, atrás de um gateway em Node que cuida do HTTPS, do limite de requisições e do bloqueio de IPs abusivos. As chamadas passam por um servidor LiveKit próprio, com redução de ruído do microfone feita no servidor, e uma assistente de IA executa comandos de voz pelas mesmas rotas REST da interface, com as mesmas permissões. Tem app Android, app desktop com atualização automática, testes automatizados e deploy contínuo com GitHub Actions.',stack:'Python · Flask · Socket.IO · SQLite · Node.js · WebRTC · LiveKit · Redis · Docker · GitHub Actions · Tauri'},
+        {name:'Memória Viva',note:'2º lugar no Prêmio Inova Estágio PVH 2026',hasLink:true,noLink:false,link:'https://semec.portovelho.ro.gov.br/noticias/59282',text:'Proposta que fiz para o Departamento de Geoprocessamento da SEMEC: digitalizar os documentos em papel e as reuniões gravadas em DVD e deixar o acervo responder a perguntas, sempre com a fonte exata, a página do documento ou o minuto da gravação. O plano prevê tudo rodando dentro da rede da Prefeitura, com programas abertos e os níveis de acesso do SEI, começando por um piloto de custo zero. Apresentei com um protótipo navegável, com dados fictícios, e fiquei em 2º lugar na categoria Inovação em Processos Internos.',stack:'OCRmyPDF · Tesseract · faster-whisper · pyannote.audio · Qwen2.5 local'},
         {name:'FinGuia',note:'TCC em equipe · principal desenvolvedor',hasLink:true,noLink:false,link:'https://github.com/DevFLeo/FinGuia',text:'App Android de finanças pessoais que registra os gastos sozinho: lê as notificações dos apps de mais de 40 bancos e carteiras digitais, identifica se foi Pix, compra, boleto ou transferência e lança no extrato. Fiz cerca de 70% dos commits, incluindo a leitura e classificação das notificações, o banco local com migrações, as calculadoras financeiras, a exportação de extratos em CSV e a carteira de investimentos com cotações ao vivo do Yahoo Finance e taxas do Banco Central.',stack:'Kotlin · Jetpack Compose · Room · Retrofit · Coroutines'},
         {name:'NotaDASI',note:'com a equipe da DASI',hasLink:true,noLink:false,link:'https://github.com/DevFLeo/NotaDASI',text:'App em React Native para a Prefeitura de Porto Velho que organiza o levantamento das competências de cada setor e de como o sistema de informações geográficas (SIG) atende cada uma, com lista, filtros e um mapa mental interativo. A busca sem acento é feita em C++ e chamada pelo app via JNI, e o mesmo código roda no celular e no navegador do PC.',stack:'React Native · TypeScript · C++ · Kotlin · Python'},
         {name:'Transcritor pt-BR',note:'',hasLink:true,noLink:false,link:'https://github.com/lucasbastosrezende/transcricaoDeReuniao',text:'Transcreve gravações de reunião sem mandar nada para a internet, com o Whisper large-v3-turbo e filtros contra as frases que o modelo inventa no silêncio. Separa quem falou sem PyTorch (MFCC e clusterização em numpy), gera resumo, capítulos e lista de pendências e deixa buscar em tudo que já foi transcrito. Tem fila de tarefas, texto aparecendo ao vivo, API REST com token e exporta em 13 formatos, de SRT a DOCX.',stack:'Python · FastAPI · faster-whisper · FFmpeg · numpy · SQLite FTS5'},

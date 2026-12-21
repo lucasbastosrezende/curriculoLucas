@@ -1,0 +1,16 @@
+{% macro cobertura(premio, fotoPremio) %}
+<div class="premio">
+  <figure>
+    <a href="{{ premio.foto }}" aria-label="Abrir a fotografia original da premiação">{{ fotoPremio | safe }}</a>
+    <figcaption>Foto: {{ premio.credito }}, 11/12/2026</figcaption>
+  </figure>
+  <div>
+    <p class="medalha"><b>2º</b> <span>lugar em Inovação em Processos Internos, modalidade individual</span></p>
+    <ul class="fontes">
+      <li><a href="{{ premio.entrevista }}">Entrevista ao receber o prêmio</a> <small>Tudo Rondônia, 12/12</small></li>
+      <li><a href="{{ premio.semec }}">Relato sobre o Memória Viva</a> <small>Secretaria de Economia, 15/12</small></li>
+      <li><a href="{{ premio.resultado }}">Resultado final</a> <small>publicação nº 16/2026 da SEMAD, 14/12</small></li>
+    </ul>
+  </div>
+</div>
+{% endmacro %}
