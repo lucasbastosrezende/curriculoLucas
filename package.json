@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "@11ty/eleventy-img": "^6.0.4",
+    "@11ty/eleventy-img": "^7.1.1",
     "@axe-core/playwright": "^4.14.1",
     "@fontsource/hepta-slab": "^5.3.1",
     "@fontsource/libre-franklin": "^5.3.1",
@@ -23,7 +23,7 @@
     "lucide-static": "^1.94.0",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.66.1",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "simple-icons": "^16.41.0"
   }
 }
