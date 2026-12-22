@@ -17,7 +17,7 @@
 }
 @page {
   size: A4;
-  margin: 11mm 14mm 10mm;
+  margin: 9mm 14mm 7.5mm;
 }
 
 * {
@@ -97,7 +97,7 @@ section {
   border-top: 1.6pt solid #12100d;
 }
 section + section {
-  margin-top: 2.6mm;
+  margin-top: 2.1mm;
 }
 h2 {
   margin-bottom: 1mm;
@@ -111,7 +111,7 @@ article {
   align-items: baseline;
 }
 article + article {
-  margin-top: 1.7mm;
+  margin-top: 1.35mm;
 }
 article > * {
   grid-column: 1 / -1;

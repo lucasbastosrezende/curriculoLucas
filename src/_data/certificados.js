@@ -94,6 +94,14 @@ const OTHERS = [
     subH: 7,
   },
   {
+    start: '2025-12-10',
+    end: '2025-12-11',
+    title: '2ª Conferência Municipal de Acompanhamento do Plano Diretor Participativo de Porto Velho',
+    org: 'Secretaria Municipal de Economia (SEMEC), Porto Velho',
+    h: 12,
+    file: 'plano-diretor-pvh-2025',
+  },
+  {
     start: '2026-08-31',
     end: '2026-09-04',
     title: 'Geoprocessamento Aplicado à Gestão da Educação Pública Municipal',
@@ -101,6 +109,57 @@ const OTHERS = [
     desc: 'Fundamentos de geoprocessamento e uso de dados geoespaciais na gestão da educação.',
     h: 40,
     file: 'd79e22a7-151f-455d-86f8-32eb22a449b6',
+  },
+  {
+    start: '2026-11-03',
+    end: '2026-11-05',
+    title: '3ª Conexão Tech.RO',
+    org: 'Porto Velho, RO',
+    file: null,
+    h: null,
+    subs: [
+      [
+        'Oficina: Construindo seu Próprio Agente de IA com LLMs e RAG',
+        '03/11, 3 h',
+        'techro-2026-agente-ia-rag',
+      ],
+      [
+        'Palestra: Culture hacking no serviço público: a experiência da Setic/RO',
+        '04/11, 1 h',
+        'techro-2026-culture-hacking',
+      ],
+      [
+        'Palestra: Dados Públicos: O superpoder que ninguém usa, certo?',
+        '04/11, 1 h',
+        'techro-2026-dados-publicos',
+      ],
+      [
+        'Roda de conversa: Computação aplicada às emergências climáticas no bioma amazônico',
+        '05/11, 1 h',
+        'techro-2026-emergencias-climaticas',
+      ],
+    ],
+    subH: 6,
+  },
+  {
+    start: '2026-11-09',
+    end: '2026-11-13',
+    title: 'IX Semana da Computação',
+    org: 'Universidade Federal de Rondônia (UNIR), Porto Velho',
+    file: 'unir-semana-computacao-2026',
+    // As 4 h do minicurso são parte das 40 h do evento.
+    h: 40,
+    subs: [
+      ['Minicurso: Lógica de Programação Básica', '09/11, 4 h', 'unir-logica-programacao-2026'],
+    ],
+  },
+  {
+    start: '2026-12-03',
+    end: '2026-12-03',
+    title: 'Pré-Cheia 2026: Análise e Prognóstico Hidrometeorológico para 2027',
+    org: 'Censipam, Ministério da Defesa, online',
+    h: 9,
+    file: 'pre-cheia-2026',
   },
   {
     start: '2026-11-17',
@@ -160,6 +219,8 @@ const achar = (trecho) => {
 }
 const geo = achar('Geoprocessamento Aplicado')
 const lgpd = achar('Lei Geral de Prote')
+const unir = achar('IX Semana da Computação')
+const techro = achar('3ª Conexão Tech.RO')
 
 export default {
   anos: [...new Set(certificados.map((item) => item.end.slice(0, 4)))].map((ano) => {
@@ -181,6 +242,17 @@ export default {
       detalhe: 'Escola Superior de Contas do TCE-RO, ' + geo.h + '\u00a0h, 2026',
       curto: 'ESCon, TCE-RO, ' + geo.h + '\u00a0h, 2026',
       href: geo.href,
+    },
+    {
+      titulo: unir.title,
+      detalhe: 'UNIR, ' + unir.h + '\u00a0h, 2026',
+      href: unir.href,
+    },
+    {
+      titulo: techro.title + ': oficina de agente de IA com LLMs e RAG',
+      detalhe: 'Com duas palestras e uma roda de conversa, ' + techro.horas + '\u00a0h, 2026',
+      curto: techro.horas + '\u00a0h, 2026',
+      href: './certificados.html#ano-2026',
     },
     {
       titulo: 'C# e .NET, ' + cursos.length + ' cursos',
