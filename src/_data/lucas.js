@@ -64,7 +64,7 @@ export default {
   formacao: {
     curso: 'Engenharia da Computação',
     local: 'UNISAPIENS, Porto Velho',
-    periodo: '2021 – 2026',
+    periodo: '2021 – jul 2027 (previsão)',
   },
   // [área, principais (em destaque no site), demais]
   competencias: [
