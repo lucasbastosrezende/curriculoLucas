@@ -202,7 +202,7 @@ async function semJavaScript() {
   await page.click('details:has(#mira) summary')
   assert.ok(await page.isVisible('#mira'))
   const arquivo = await abrir('certificados.html', { javaScriptEnabled: false })
-  assert.equal(await arquivo.locator('.linhas > li:visible').count(), 20)
+  assert.equal(await arquivo.locator('.linhas > li:visible').count(), 24)
   assert.ok(!(await arquivo.isVisible('.busca')))
   await Promise.all([page.context().close(), arquivo.context().close()])
 }
@@ -230,7 +230,7 @@ async function certificados() {
   }
 
   const linhas = page.locator('.linhas > li:visible')
-  for (const [termo, quantos] of [['protecao', 1], ['cisco 2024', 2], ['2023', 12], ['zzz', 0], ['', 20]]) {
+  for (const [termo, quantos] of [['protecao', 1], ['cisco 2024', 2], ['2023', 12], ['zzz', 0], ['', 24]]) {
     await page.fill('#busca', termo)
     assert.equal(await linhas.count(), quantos, 'busca por ' + termo)
     assert.equal(await page.isVisible('[data-vazio]'), quantos === 0)
